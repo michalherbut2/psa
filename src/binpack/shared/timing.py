@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from time import perf_counter
 
 
 @dataclass(frozen=True)
@@ -14,4 +15,6 @@ class Timed[T]:
 
 def measure[T](call: Callable[[], T]) -> Timed[T]:
     """Return the call's value paired with the time it took."""
-    raise NotImplementedError
+    start = perf_counter()
+    value = call()
+    return Timed(value=value, elapsed_seconds=perf_counter() - start)
