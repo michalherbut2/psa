@@ -2,11 +2,9 @@
 
 import math
 
+from binpack.constants import PRIORITY_MAX, PRIORITY_MIN
 from binpack.model import Container, Instance
 from binpack.solution import Solution
-
-_MIN_PRIORITY = 1
-_MAX_PRIORITY = 5
 
 
 class ValidationError(Exception):
@@ -45,11 +43,11 @@ def validate_instance(instance: Instance) -> None:
             )
         if (
             not isinstance(container.priority, int)
-            or not _MIN_PRIORITY <= container.priority <= _MAX_PRIORITY
+            or not PRIORITY_MIN <= container.priority <= PRIORITY_MAX
         ):
             raise InvalidInstanceError(
                 f"container {container.id!r} priority must be an integer "
-                f"on the {_MIN_PRIORITY}-{_MAX_PRIORITY} scale"
+                f"on the {PRIORITY_MIN}-{PRIORITY_MAX} scale"
             )
 
 

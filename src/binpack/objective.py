@@ -2,16 +2,16 @@
 
 import math
 
+from binpack.constants import PRIORITY_MAX
 from binpack.model import Container, Instance
 from binpack.solution import Solution
 
-_MAX_PRIORITY = 5
 _COUNT_WEIGHT_OFFSET = 1
 
 
 def count_weight(instance: Instance) -> float:
     """Return the weight balancing the launched count against the priority sum."""
-    return float(_MAX_PRIORITY * len(instance.containers) + _COUNT_WEIGHT_OFFSET)
+    return float(PRIORITY_MAX * len(instance.containers) + _COUNT_WEIGHT_OFFSET)
 
 
 def objective_value(instance: Instance, solution: Solution) -> float:
