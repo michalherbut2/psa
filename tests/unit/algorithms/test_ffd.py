@@ -109,6 +109,46 @@ UNFITTABLE_INSTANCE = Instance(
 )
 UNFITTABLE_SOLUTION = Solution(assignments=(), unassigned=("c0",))
 
+NUMERIC_TIE_INSTANCE = Instance(
+    name="numeric_tie",
+    nodes=(Node(id="n0", cpu_capacity=1.0, ram_capacity=1000.0),),
+    containers=(
+        Container(id="c10", cpu=1.0, ram=1000.0, priority=1),
+        Container(id="c2", cpu=1.0, ram=1000.0, priority=1),
+    ),
+)
+NUMERIC_TIE_SOLUTION = Solution(
+    assignments=(Assignment(node_id="n0", container_ids=("c2",)),),
+    unassigned=("c10",),
+)
+
+NUMERIC_ASSIGNMENT_INSTANCE = Instance(
+    name="numeric_assignment",
+    nodes=(Node(id="n0", cpu_capacity=2.0, ram_capacity=2000.0),),
+    containers=(
+        Container(id="c10", cpu=1.0, ram=1000.0, priority=1),
+        Container(id="c2", cpu=1.0, ram=1000.0, priority=1),
+    ),
+)
+NUMERIC_ASSIGNMENT_SOLUTION = Solution(
+    assignments=(Assignment(node_id="n0", container_ids=("c2", "c10")),),
+    unassigned=(),
+)
+
+NUMERIC_UNASSIGNED_INSTANCE = Instance(
+    name="numeric_unassigned",
+    nodes=(Node(id="n0", cpu_capacity=1.0, ram_capacity=1000.0),),
+    containers=(
+        Container(id="c10", cpu=1.0, ram=1000.0, priority=1),
+        Container(id="c2", cpu=1.0, ram=1000.0, priority=1),
+        Container(id="c1", cpu=1.0, ram=1000.0, priority=1),
+    ),
+)
+NUMERIC_UNASSIGNED_SOLUTION = Solution(
+    assignments=(Assignment(node_id="n0", container_ids=("c1",)),),
+    unassigned=("c2", "c10"),
+)
+
 EMPTY_CONTAINERS_INSTANCE = Instance(
     name="empty",
     nodes=(Node(id="n0", cpu_capacity=4.0, ram_capacity=4000.0),),
@@ -137,6 +177,17 @@ PLACEMENT_CASES = [
     ),
     pytest.param(CANONICAL_INSTANCE, CANONICAL_SOLUTION, id="canonical_output"),
     pytest.param(UNFITTABLE_INSTANCE, UNFITTABLE_SOLUTION, id="unfittable_container"),
+    pytest.param(NUMERIC_TIE_INSTANCE, NUMERIC_TIE_SOLUTION, id="numeric_tie_break"),
+    pytest.param(
+        NUMERIC_ASSIGNMENT_INSTANCE,
+        NUMERIC_ASSIGNMENT_SOLUTION,
+        id="numeric_assignment_order",
+    ),
+    pytest.param(
+        NUMERIC_UNASSIGNED_INSTANCE,
+        NUMERIC_UNASSIGNED_SOLUTION,
+        id="numeric_unassigned_order",
+    ),
 ]
 
 PRIORITY_CASES = [

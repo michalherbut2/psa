@@ -8,6 +8,9 @@ from binpack.algorithms.base import Algorithm
 from binpack.model import Container, Instance, Node
 from binpack.solution import Assignment, Solution
 
+_DIGITS = "0123456789"
+_NO_SUFFIX = -1
+
 
 class FirstFitDecreasing(Algorithm):
     """Place each container, largest demand first, on the first node that fits."""
@@ -29,7 +32,7 @@ class FirstFitDecreasing(Algorithm):
             instance.containers,
             key=lambda container: (
                 -_dominant_demand(container, total_cpu, total_ram),
-                container.id,
+                _identifier_key(container.id),
             ),
         )
         placed: dict[str, list[Container]] = {node.id: [] for node in instance.nodes}
@@ -43,12 +46,24 @@ class FirstFitDecreasing(Algorithm):
         assignments = tuple(
             Assignment(
                 node_id=node.id,
-                container_ids=tuple(sorted(member.id for member in placed[node.id])),
+                container_ids=tuple(
+                    sorted((member.id for member in placed[node.id]), key=_identifier_key)
+                ),
             )
             for node in instance.nodes
             if placed[node.id]
         )
-        return Solution(assignments=assignments, unassigned=tuple(sorted(unassigned)))
+        return Solution(
+            assignments=assignments,
+            unassigned=tuple(sorted(unassigned, key=_identifier_key)),
+        )
+
+
+def _identifier_key(identifier: str) -> tuple[str, int, str]:
+    """Return the key ordering an identifier by its prefix and numeric suffix."""
+    prefix = identifier.rstrip(_DIGITS)
+    suffix = identifier[len(prefix) :]
+    return (prefix, int(suffix) if suffix else _NO_SUFFIX, identifier)
 
 
 def _dominant_demand(container: Container, total_cpu: float, total_ram: float) -> float:
