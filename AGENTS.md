@@ -13,7 +13,7 @@ Rules for automated agents working in this repository.
 
 - `src/binpack` is the package; every module lives under this import root.
 - `tests/unit` mirrors the package layout under `src/binpack` where a module has its own tests; batteries covering several modules sit at the tier root.
-- `tests/integration` holds checks that need an external service.
+- `tests/integration` holds end-to-end composition checks and checks that need an external service.
 - `Makefile` is the only spelling of each check.
 - `pyproject.toml` carries metadata, dependencies, and tool configuration; `uv.lock` pins the resolved tree; `.python-version` pins the interpreter.
 
@@ -35,7 +35,8 @@ make test
 
 - Every behaviour change carries a test that exercises its contract.
 - Unit tests mirror the package layout and assert contracts, not implementation details.
-- Integration tests carry the `docker` marker and skip when no daemon answers; a missing daemon is not a failure.
+- Integration tests compose several classes through their public contracts: a known input, each stage's result, and the final output, observing no private state.
+- Checks that need an external service carry the `docker` marker and skip when it is unavailable; a missing daemon is not a failure, and in-process end-to-end checks carry no marker.
 - Never make a failing check pass by editing the test to match the implementation.
 
 ## Commits
