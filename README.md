@@ -43,7 +43,7 @@ Koszt rozwiązania to liczba kontenerów, których nie udało się uruchomić.
 - `uv`,
 - `make`,
 - katalog z plikami `uv` (domyślnie `~/.local/bin`) w `PATH`,
-- Docker z działającym demonem, opcjonalnie — wyłącznie dla testów integracyjnych.
+- Docker z działającym demonem, opcjonalnie — wyłącznie dla sprawdzenia dostępności demona kontenerów.
 
 Interpreter CPython 3.12 pobiera `uv`; systemowy Python nie jest potrzebny.
 Instalację `uv` opisuje [dokumentacja uv](https://docs.astral.sh/uv/getting-started/installation/).
@@ -66,7 +66,9 @@ make test
 
 `make fmt` formatuje kod i jest idempotentny.
 `make lint` uruchamia analizę statyczną i sprawdza formatowanie.
-`make test` uruchamia testy jednostkowe oraz integracyjne; test wymagający demona kontenerów jest pomijany, gdy demon nie odpowiada.
+`make test` uruchamia testy jednostkowe oraz integracyjne.
+Testy integracyjne składają generowanie danych, solver, metryki, zapis JSON i raport w jeden przebieg i nie wymagają demona kontenerów.
+Sprawdzenie dostępności demona jest pomijane, gdy demon nie odpowiada.
 
 ## Dokumentacja
 

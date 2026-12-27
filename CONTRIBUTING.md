@@ -33,8 +33,10 @@ Zmiana trafia do przeglądu dopiero wtedy, gdy `make lint` i `make test` kończ�
 
 Testy jednostkowe w `tests/unit` odwzorowują strukturę `src/binpack` tam, gdzie moduł ma własne testy; testy obejmujące kilka modułów leżą w katalogu głównym tego poziomu.
 Nowe zachowanie wymaga testu jednostkowego; test opisuje kontrakt punktu wejścia, a nie jego implementację.
-Testy integracyjne w `tests/integration` uruchamiamy tylko wtedy, gdy sprawdzenie wymaga działającego kontenera.
-Noszą one marker `docker` i są pomijane, gdy demon kontenerów nie odpowiada; brak demona nie jest błędem.
+Testy integracyjne w `tests/integration` składają wiele klas w jeden przebieg.
+Oceniają wyłącznie publiczne kontrakty: znane wejście, wynik każdego etapu i wynik końcowy, bez sięgania do stanu pośredniego.
+Takie sprawdzenia nie wymagają demona kontenerów.
+Sprawdzenia potrzebujące zewnętrznej usługi noszą marker `docker` i są pomijane, gdy demon kontenerów nie odpowiada; brak demona nie jest błędem.
 
 ## Commity
 
